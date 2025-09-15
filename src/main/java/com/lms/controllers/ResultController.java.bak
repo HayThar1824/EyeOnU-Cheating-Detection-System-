@@ -1,0 +1,31 @@
+package com.lms.controllers;
+
+import com.lms.service.ResultService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+@Controller
+@RequestMapping("/teacher")
+public class ResultController {
+
+    @Autowired
+    private ResultService resultService;
+
+    @GetMapping("/view-results")
+    public String viewResults(@RequestParam(value = "classId", required = false) Integer classId,
+                              @RequestParam(value = "subjectId", required = false) Integer subjectId,
+                              Model model) {
+
+        model.addAttribute("results", resultService.getResults(classId, subjectId));
+        model.addAttribute("classes", resultService.getAllClasses());
+        model.addAttribute("subjects", resultService.getAllSubjects());
+        model.addAttribute("selectedClassId", classId);
+        model.addAttribute("selectedSubjectId", subjectId);
+
+        return "teacher/view-results"; // JSP page
+    }
+}

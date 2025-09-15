@@ -1,0 +1,90 @@
+/* ===== Global Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ===== Body Styling ===== */
+body {
+    min-height: 100vh;
+    background-color: #94BBE9;
+    color: #fff;
+    padding: 20px;
+}
+
+/* ===== Page Title ===== */
+h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #fff;
+    text-shadow: none;
+}
+
+/* ===== Glass Card Container ===== */
+.table-container {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+/* ===== Table Styling ===== */
+table {
+    width: 100%;
+    border-radius: 15px;
+    border-collapse: separate; /* important */
+    border-spacing: 0; /* remove gaps */
+    overflow: hidden; /* clip corners */
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+th {
+    background: rgba(255, 255, 255, 0.3);
+    color: #fff;
+    font-weight: 600;
+    padding: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+td {
+    padding: 10px;
+    color: #fff;
+}
+
+tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+tr:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== Images in Table ===== */
+img {
+    border-radius: 8px;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+/* ===== Links ===== */
+a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+a:hover {
+    color: #e0f7fa;
+    text-shadow: none;
+}
+
+/* ===== Footer Links ===== */
+p {
+    margin-top: 20px;
+    text-align: center;
+}

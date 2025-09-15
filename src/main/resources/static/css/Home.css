@@ -1,0 +1,444 @@
+/* ========= EyeOnU — Home (Final polished version) ========= */
+:root{
+  --ink:#000;
+  --ink-soft:#3a3a3a;
+  --card: rgba(255,255,255,.86);
+  --glass: rgba(255,255,255,.55);
+  --border: rgba(255,255,255,.75);
+  --shadow: 0 12px 30px rgba(0,0,0,.18);
+  --radius: 16px;
+}
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Adjust section padding for sticky navbar height (approx 60px) */
+section {
+  padding-top: 80px; /* navbar height + margin */
+  margin-top: -60px; /* negative offset so section title not hidden behind navbar */
+}
+
+*{ box-sizing:border-box; }
+
+
+/* General container settings */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* About Section Styling */
+.about {
+  background-color:#94BBE9; /* Light background */
+  
+  padding: 80px 20px;
+  text-align: center;
+  color: var(--ink); /* Use the defined ink color */
+  /*box-shadow: var(--shadow); /* Apply shadow for depth */
+  border-radius: var(--radius); /* Rounded corners */
+}
+
+/* Section Heading */
+.about h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: var(--ink); /* Dark text for heading */
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Section Text */
+
+
+.about p {
+    font-size: 1.1rem;
+    color: #000000;
+    max-width: 800px;
+    margin: 0 auto 1rem auto;
+    line-height: 1.6;
+     text-align: justify;
+    
+}
+
+/* Simple Button Styling */
+.about .btn {
+  padding: 12px 24px;
+  background-color: var(--ink); /* Dark background color */
+  color: #fff;
+  border-radius: 25px;
+  font-size: 1.1rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: inline-block;
+  transition: background-color 0.3s ease;
+  margin-top: 20px;
+}
+
+.about .btn:hover {
+  background-color: var(--ink-soft); /* Hover effect with soft ink color */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .about h2 {
+    font-size: 1.6rem;
+  }
+
+  
+}
+
+/* ---------- NAVBAR (glass, horizontal links, dropdown) ---------- */
+.navbar{
+  position: sticky; top:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 12px 22px;
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 10px 24px rgba(0,0,0,.08);
+}
+
+/* remove bullets if ul/li is used */
+.navbar ul{ list-style:none; margin:0; padding:0; }
+.navbar li{ display:inline-block; }
+
+.logo{
+  font-weight: 800;
+  letter-spacing: .2px;
+  color: var(--ink);
+  font-size: 1.2 rem;   /* bigger logo text */
+}
+
+
+/* container for links */
+.nav-links{
+  display:flex; align-items:center; gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* link styles */
+.nav-links a{
+  display:inline-block;
+  text-decoration:none;
+  color: var(--ink);
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 10px;
+  transition: background .15s ease, transform .06s ease;
+}
+.nav-links a:hover{ background: rgba(255,255,255,.85); transform: translateY(-1px); }
+
+/* dropdown */
+.dropdown{ position: relative; }
+.dropdown > a{
+  padding-right: 26px;          /* room for caret */
+  position: relative;
+}
+.dropdown > a::after{
+  content: "▾";
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  font-size: 12px;
+}
+.dropdown-content{
+  position: absolute; right: 0; top: 100%;
+  min-width: 200px;
+  background: #fff;
+  border: 1px solid #eaeaea;
+  border-radius: 12px;
+  box-shadow: 0 16px 28px rgba(0,0,0,.12);
+  padding: 8px;
+  display: none;
+}
+.dropdown-content a{
+  display:block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.dropdown-content a:hover{ background: #f5f5f5; }
+.dropdown:hover .dropdown-content{ display:block; }
+
+/* ---------- LAYOUT HELPERS ---------- */
+/* General container settings */
+/* General container settings */
+.features,
+.how,
+.benefits,
+.cards,
+section {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  text-align: center;
+  padding: 72px 20px 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* Hero content container */
+.hero-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 100%;
+  gap: 30px; /* Space between text and image */
+  flex-wrap: wrap;
+}
+
+/* Hero text styling */
+.hero-text {
+  flex: 1;
+  max-width: 600px;
+  padding-right: 20px;
+}
+
+.hero-text h1 {
+  margin: 0 0 10px;
+  font-size: clamp(28px, 4.8vw, 44px);
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.hero-text p {
+  margin: 0 auto;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  max-width: 900px;
+  margin-bottom: 20px;
+}
+
+.hero-text .btn {
+  padding: 12px 20px;
+  background-color: #ff6200; /* Button color */
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 0.3s;
+}
+
+.hero-text .btn:hover {
+  background-color: #ff4500; /* Button hover color */
+}
+
+/* Hero image container */
+.hero-image {
+  flex: 1;
+  max-width: 500px;
+}
+
+.hero-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 1px; /* Rounded corners for a cool look */
+  /*box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+  background-color: transparent; /* Ensures no background */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hero-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-text {
+    max-width: 100%;
+  }
+
+  .hero-image {
+    max-width: 100%;
+    margin-top: 20px;
+  }
+}
+
+
+
+/* ---------- BUTTONS ---------- */
+.btn{
+  border:0; border-radius: 12px;
+  padding: 12px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 16px rgba(0,0,0,.15);
+  transition: transform .06s ease, filter .2s ease, box-shadow .2s ease;
+}
+.btn:active{ transform: translateY(1px) }
+.btn-primary{ background:#000; color:#fff; }
+.btn-outline{ background:#fff; color:#000; border:1px solid #d8d8d8; }
+
+/* ---------- SECTIONS ---------- */
+section{ padding: 40px 20px; }
+section h2{
+  text-align:center;
+  margin:0 auto 20px;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+/* ---------- CORE FEATURES (fix for double heading / squish) ---------- */
+.features {
+    padding: 6rem 5%;
+    text-align: center;
+}
+
+.features h2 {
+    font-size: 2.8rem;
+    margin-bottom: 3rem;
+    color: #ffdd59;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+}
+
+.feature-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.5rem;
+}
+
+.feature-cards .card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    padding: 2.5rem 1.5rem;
+    width: 260px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    position: relative;
+    animation: fadeInUp 1s ease forwards;
+}
+
+.feature-cards .card:hover {
+    transform: translateY(-15px) scale(1.05);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
+
+.feature-cards .card .icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.4s ease;
+}
+
+.feature-cards .card:hover .icon {
+    transform: scale(1.2);
+}
+
+.feature-cards .card img {
+    width: 50px;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5));
+}
+
+.feature-cards .card h3 {
+    font-size: 1.4rem;
+    color: #000000;
+    margin-bottom: 1rem;
+}
+
+.feature-cards .card p {
+    font-size: 1rem;
+    color: #000000;
+    line-height: 1.5;
+}
+
+
+/* Text spacing */
+
+
+
+
+/* ---------- OTHER GRID SECTIONS (if any) ---------- */
+.cards, .steps, .benefits{
+  display:grid; gap:16px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.cards .card, .steps .step, .benefits .benefit{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+/* ---------- FOOTER ---------- */
+footer, .footer{
+  margin-top: 40px;
+  padding: 18px 22px;
+  text-align:center;
+  color: var(--ink-soft);
+  background: rgba(255,255,255,.62);
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 520px){
+  .navbar{ padding: 10px 14px; }
+  .nav-links{ gap: 8px; }
+  .nav-links a{ padding: 7px 10px; }
+}
+
+/* Updated background and buttons for Home.css */
+
+button, .btn {
+  background:black;
+  color:white;
+  border-radius:6px;
+  padding:8px 14px;
+  border:none;
+  cursor:pointer;
+}
+
+button.white, .btn-white {
+  background:white;
+  color:black;
+}
+
+/* Updated background and buttons for Home.css */
+
+button, .btn {
+  background:black;
+  color:white;
+  border-radius:6px;
+  padding:8px 14px;
+  border:none;
+  cursor:pointer;
+}
+
+button.white, .btn-white {
+  background:white;
+  color:black;
+}
+
+html{background:#94BBE9;}
+
+
+/* === Unified button theme (per user request) === */
+button, .btn {
+  background:black;
+  color:white;
+  border-radius:6px;
+  padding:8px 14px;
+  border:none;
+  cursor:pointer;
+}
+button.white, .btn-white {
+  background:white;
+  color:black;
+}
+

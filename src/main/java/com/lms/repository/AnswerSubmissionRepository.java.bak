@@ -1,0 +1,92 @@
+package com.lms.repository;
+
+import com.lms.model.AnswerSubmission;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
+import org.springframework.stereotype.Repository;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.List;
+
+@Repository
+public class AnswerSubmissionRepository {
+
+    private final JdbcTemplate jdbcTemplate;
+
+    public AnswerSubmissionRepository(JdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+    }
+
+    private final RowMapper<AnswerSubmission> rowMapper = new RowMapper<>() {
+        @Override
+        public AnswerSubmission mapRow(ResultSet rs, int rowNum) throws SQLException {
+            AnswerSubmission ts = new AnswerSubmission();
+            ts.setAnswerId(rs.getInt("answer_id")); 
+            ts.setStudentId(rs.getInt("student_id"));
+            ts.setTestId(rs.getInt("test_id"));
+            ts.setQuestionId(rs.getInt("question_id"));
+            ts.setAnswer(rs.getString("answer"));
+
+            return ts;
+        }
+    };
+
+    // Find all submissions
+    public List<AnswerSubmission> findAll() {
+        String sql = "SELECT * FROM student_answer";
+        return jdbcTemplate.query(sql, rowMapper);
+    }
+
+    // Find by studentId and testId and questionId
+    public AnswerSubmission findById(int studentId, int testId,int questionId) {
+        String sql = "SELECT * FROM student_answer WHERE student_id = ? AND test_id = ? AND question_id = ?";
+        return jdbcTemplate.queryForObject(sql, rowMapper, studentId, testId, questionId);
+    }
+
+    // Save new submission
+    public int save(AnswerSubmission submission) {
+        String sql = "INSERT INTO student_answer (student_id, test_id, question_id, answer) " +
+                     "VALUES (?, ?, ?, ?)";
+        return jdbcTemplate.update(sql,
+                submission.getStudentId(),
+                submission.getTestId(),
+                submission.getQuestionId(),
+                submission.getAnswer());
+    }
+
+    // Update submission
+    public int update(AnswerSubmission submission) {
+        String sql = "UPDATE student_answer SET answer = ? " +
+                     "WHERE student_id = ? AND test_id = ? AND question_id = ?";
+        return jdbcTemplate.update(sql,
+        		submission.getAnswer(),
+                submission.getStudentId(),
+                submission.getTestId(),
+                submission.getQuestionId());
+    }
+
+    // Delete submission
+    public int delete(int studentId, int testId, int questionId) {
+        String sql = "DELETE FROM student_answer WHERE student_id = ? AND test_id = ? AND question_id = ?";
+        return jdbcTemplate.update(sql, studentId, testId, questionId);
+    }
+
+    // Find all submissions for a test
+    public List<AnswerSubmission> findByAnswerId(int answerId) {
+        String sql = "SELECT * FROM student_answer WHERE answer_id = ?";
+        return jdbcTemplate.query(sql, rowMapper, answerId);
+    }
+    
+    // Find all submissions for a student
+    public List<AnswerSubmission> findByStudentId(int studentId) {
+        String sql = "SELECT * FROM student_answer WHERE student_id = ?";
+        return jdbcTemplate.query(sql, rowMapper, studentId);
+    }
+
+    // Find all submissions for a test
+    public List<AnswerSubmission> findByTestId(int testId) {
+        String sql = "SELECT * FROM student_answer WHERE test_id = ?";
+        return jdbcTemplate.query(sql, rowMapper, testId);
+    }
+}

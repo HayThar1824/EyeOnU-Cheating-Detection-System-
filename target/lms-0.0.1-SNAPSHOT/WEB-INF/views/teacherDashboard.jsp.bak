@@ -1,0 +1,286 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Reset */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Inter', sans-serif; }
+body, html { height:100%; overflow-y:auto; background:#0a1a2b; color:#fff; scroll-behavior: smooth; }
+
+/* Waves Background using SVG */
+.wave-bg {
+  position:fixed; width:100%; height:100%; top:0; left:0; z-index:-5;
+  overflow:hidden;
+}
+.wave-bg svg { width:100%; height:100%; position:absolute; bottom:0; }
+.wave { animation:waveMove 12s ease-in-out infinite alternate; opacity:0.5; }
+.wave:nth-child(2) { animation-duration:18s; opacity:0.3; }
+.wave:nth-child(3) { animation-duration:24s; opacity:0.2; }
+/* body scrollbar ဖျောက် */
+body::-webkit-scrollbar { display: none; } /* Chrome, Safari */
+body { -ms-overflow-style: none; scrollbar-width: none; } /* IE, Firefox */
+
+/* sidebar scrollbar ဖျောက် */
+.sidebar { overflow: hidden; }
+
+/* Floating particles */
+.particle {
+  position:absolute; border-radius:50%; opacity:0.5; background:#00ffe0;
+  animation:floatParticle 12s infinite alternate; filter:blur(3px);
+}
+.particle:nth-child(2) { background:#ff00ff; width:12px; height:12px; animation-duration:16s;}
+.particle:nth-child(3) { background:#0077ff; width:14px; height:14px; animation-duration:20s;}
+.particle:nth-child(4) { background:#ff9800; width:16px; height:16px; animation-duration:18s;}
+
+/* Blobs with parallax */
+.blob { position:absolute; border-radius:50%; opacity:0.25; filter:blur(70px);
+       animation:floatBlob 30s ease-in-out infinite alternate; }
+.blob1 { width:300px; height:300px; background:#00ffe0; top:10%; left:15%; animation-delay:0s;}
+.blob2 { width:400px; height:400px; background:#ff00ff; top:50%; left:60%; animation-delay:5s;}
+.blob3 { width:250px; height:250px; background:#0077ff; top:70%; left:20%; animation-delay:10s;}
+.blob4 { width:350px; height:350px; background:#ff9800; top:20%; left:75%; animation-delay:15s;}
+
+/* Keyframes */
+@keyframes waveMove {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(-25%); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes floatParticle {
+  0% { transform:translate(0,0) scale(1); opacity:0.5;}
+  25%{ transform:translate(30px,-20px) scale(1.2); opacity:0.7;}
+  50%{ transform:translate(-20px,30px) scale(0.8); opacity:0.3;}
+  75%{ transform:translate(15px,-15px) scale(1.1); opacity:0.6;}
+  100%{ transform:translate(0,0) scale(1); opacity:0.5;}
+}
+@keyframes floatBlob {
+  0%{ transform:translate(0,0) scale(1);}
+  25%{ transform:translate(50px,-30px) scale(1.1);}
+  50%{ transform:translate(-40px,40px) scale(0.9);}
+  75%{ transform:translate(30px,-20px) scale(1.05);}
+  100%{ transform:translate(0,0) scale(1);}
+}
+
+/* Dashboard Layout */
+.dashboard { display:flex; min-height:100vh; position:relative; z-index:1; }
+
+/* Sidebar */
+.sidebar {
+  width:260px; background: rgba(0,0,0,0.4); backdrop-filter: blur(12px);
+  display:flex; flex-direction:column; padding:30px 20px;
+  overflow:hidden; /* scrollbar ဖျောက် */
+}
+.sidebar h2 { font-size:1.8rem; margin-bottom:40px; color:#00ffe0; }
+.sidebar ul { list-style:none; flex-grow:1; }
+.sidebar ul li { margin-bottom:25px; }
+.sidebar ul li a {
+  display:flex; align-items:center; gap:12px; text-decoration:none;
+  color:#fff; padding:12px 15px; border-radius:12px; transition:0.3s;
+  font-weight:600; position:relative;
+}
+.sidebar ul li a:hover { background: rgba(0,255,224,0.2); transform: translateX(6px);}
+.sidebar ul li a.active::before {
+  content:""; position:absolute; left:0; top:0; height:100%; width:4px; background:#00ffe0; border-radius:0 4px 4px 0;
+}
+
+/* Main Content */
+.main { flex:1; padding:30px; display:flex; flex-direction:column; gap:30px; }
+
+/* Header */
+header { display:flex; justify-content:space-between; align-items:center; }
+header h1 { font-size:2.5rem; color:#00ffe0; }
+header .avatar {
+  width:60px; height:60px; border-radius:50%; background:#00ffe0; display:flex;
+  align-items:center; justify-content:center; font-weight:700; color:#0a0a0a;
+  animation:floatRotate 4s ease-in-out infinite; box-shadow:0 0 15px #00ffe0;
+}
+
+/* Cards */
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px; }
+.card {
+  background: rgba(255,255,255,0.05); backdrop-filter: blur(12px); border-radius:20px;
+  padding:25px 20px; position:relative; overflow:hidden; cursor:pointer; transition:0.4s;
+  box-shadow:0 0 15px rgba(0,255,224,0.1);
+}
+.card::before {
+  content:""; position:absolute; top:-50%; left:-50%; width:200%; height:200%;
+  background: linear-gradient(60deg, #00ffe0, #0077ff, #ff00ff, #ff9800);
+  background-size:400% 400%; animation:grad 6s linear infinite; opacity:0.15;
+}
+.card:hover::before { opacity:0.3; }
+.card:hover { transform:translateY(-10px) scale(1.03); box-shadow:0 20px 50px rgba(0,255,224,0.4);}
+.card .icon {
+  width:55px; height:55px; border-radius:50%; background:#00ffe0; display:flex;
+  align-items:center; justify-content:center; color:#0a0a0a; font-size:1.3rem; transition:0.4s;
+}
+.card:hover .icon { transform: rotate(25deg) scale(1.2); background:#00ffea; animation:pulseGlow 1.5s infinite alternate; }
+.card h3 { margin-top:15px; font-size:1.4rem; font-weight:700; color:#fff; }
+.card p { margin-top:10px; color:#c0f9f5; line-height:1.4; }
+
+/* Info Panel */
+.info { background: rgba(255,255,255,0.05); backdrop-filter: blur(12px); padding:30px; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.2); }
+.info h2 { font-size:2rem; color:#00ffe0; margin-bottom:15px; }
+.info p { color:#c0f9f5; line-height:1.6; }
+
+/* Footer */
+footer { text-align:center; padding:15px 0; color:#00ffe0; font-size:0.9rem; }
+
+/* Animations */
+@keyframes floatRotate { 0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-8px) rotate(10deg);} }
+@keyframes grad {0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes pulseGlow { 0%{ box-shadow:0 0 15px #00ffe0;} 100%{ box-shadow:0 0 35px #00ffe0;} }
+
+/* Remove link underline */
+a { text-decoration:none; }
+
+/* Responsive */
+@media(max-width:1024px){.dashboard{flex-direction:column}.sidebar{width:100%;display:flex;flex-direction:row;overflow-x:auto;padding:20px}}
+@media(max-width:480px){header h1{font-size:2rem}}
+
+
+.avatar img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;   /* makes it round */
+    object-fit: cover;    /* ensures image fills the circle */
+    border: 2px solid #ddd;  /* optional border */
+}
+</style>
+</head>
+<body>
+
+<!-- Animated background -->
+<div class="wave-bg">
+<svg viewBox="0 0 1440 320">
+  <path class="wave" fill="#00ffe0" fill-opacity="0.1" d="M0,160 C360,320 1080,0 1440,160 L1440,320 L0,320 Z"></path>
+  <path class="wave" fill="#ff00ff" fill-opacity="0.1" d="M0,180 C360,40 1080,300 1440,180 L1440,320 L0,320 Z"></path>
+  <path class="wave" fill="#0077ff" fill-opacity="0.1" d="M0,200 C360,100 1080,100 1440,200 L1440,320 L0,320 Z"></path>
+</svg>
+</div>
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+<div class="blob blob4"></div>
+<div class="particle" style="width:8px;height:8px;top:10%;left:20%;"></div>
+<div class="particle" style="width:10px;height:10px;top:30%;left:50%;"></div>
+<div class="particle" style="width:12px;height:12px;top:60%;left:70%;"></div>
+<div class="particle" style="width:15px;height:15px;top:80%;left:30%;"></div>
+
+<div class="dashboard">
+  <nav class="sidebar">
+    <h2>Teacher</h2>
+    <ul>
+      <li><a href="#" class="active">🏫 Dashboard</a></li>
+      <li><a href="#">✏ Create Question</a></li>
+      <li><a href="#">📊 View Results</a></li>
+      <li><a href="#">📝 Give Results</a></li>
+      <li><a href="#">🔍 Monitor Cheating</a></li>
+      <li><a href="#">📅 Schedule Exams</a></li>
+      <li><a href="#">⚠ Give Warnings</a></li>
+      <li><a href="#">⚙ Settings</a></li>
+    </ul>
+  </nav>
+
+  <main class="main">
+    <header>
+      <h1>Teacher Dashboard</h1>
+<!-- Avatar and Logout -->
+      <!-- Avatar -->
+      <div class="avatar">     
+		<c:choose>
+  		<c:when test="${not empty currentTeacher}">
+  			<c:choose>
+  			<c:when test="${not empty currentTeacher.photoPath}">
+  				<img src="${pageContext.request.contextPath}${currentTeacher.photoPath}" width="80" height="80" alt="Teacher Photo"/>
+  			</c:when>
+    		<c:otherwise>
+      		<c:when test="${fn:contains(currentTeacher.name,' ')}">
+        		${fn:substring(currentTeacher.name,0,1)}
+        		${fn:substring(currentTeacher.name, fn:indexOf(currentTeacher.name,' ')+1, fn:indexOf(currentTeacher.name,' ')+2)}
+      		</c:when>
+      		<c:otherwise>
+        		${fn:substring(currentTeacher.name,0,2)}
+      		</c:otherwise>
+    		</c:otherwise>
+  			</c:choose>
+  			</c:when>
+  		<c:otherwise>
+    		TN
+  		</c:otherwise>
+		</c:choose>
+  	</div>    
+  			<button class="card"
+  			style="
+             padding: 8px 16px;
+             background-color: #ff0044;
+             color: white;
+             border-radius: 8px;
+             text-decoration: none;
+             font-weight: bold;
+             transition: 0.3s;
+         "
+  			onclick="if(confirm('Are you sure you want to logout?')) window.location.href='${pageContext.request.contextPath}/logout'">Logout</button>
+  	
+  	</header>
+
+    <section class="cards">
+<a href="${pageContext.request.contextPath}/teacher/create-test?teacherId=${sessionScope.loggedInUser.teacherId}" class="card">
+        <div class="icon">Q</div>
+        <h3>Create Question</h3>
+        <p>Design, edit, and manage exam questions efficiently.</p>
+      </a>
+
+<a href="${pageContext.request.contextPath}/teacher/view-results" class="card">
+        <div class="icon">R</div>
+        <h3>View Results</h3>
+        <p>Access student scores and performance data.</p>
+      </a>
+      <a href="${pageContext.request.contextPath}/teacher/manage-exams" class="card">
+    <div class="icon">G</div>
+    <h3>Manage Exam</h3>
+    <p>Drop the exam.</p>
+</a>      
+<a href="give-results.html" class="card">
+        <div class="icon">G</div>
+        <h3>Give Results</h3>
+        <p>Assign grades and provide timely feedback.</p>
+      </a>
+
+      <a href="monitor-cheating.html" class="card">
+        <div class="icon">C</div>
+        <h3>Monitor Cheating</h3>
+        <p>Track suspicious activities and take swift action.</p>
+      </a>
+
+      <a href="schedule-exams.html" class="card">
+        <div class="icon">S</div>
+        <h3>Schedule Exams</h3>
+        <p>Plan exam dates and notify students efficiently.</p>
+      </a>
+
+      <a href="give-warnings.html" class="card">
+        <div class="icon">⚠</div>
+        <h3>Give Warnings</h3>
+        <p>Alert students about important risks before critical actions.</p>
+      </a>
+    </section>
+
+    <aside class="info">
+      <h2>Dashboard Overview</h2>
+      <p>Manage all teaching activities including exams, grading, and student monitoring with a professional interface. Everything is centralized for efficient classroom management.</p>
+    </aside>
+  </main>
+</div>
+
+<footer>&copy; 2025 EyeOnU Cheating Detection System. All Rights Reserved.</footer>
+
+</body>
+</html>

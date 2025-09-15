@@ -1,0 +1,130 @@
+/* ===== Global Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Gradient Background */
+    background: linear-gradient(135deg, #94BBE9, #cfd9f9, #a8c9f0);
+    background-size: 300% 300%;
+    color: #fff;
+    overflow: hidden;
+}
+
+/* ===== Login Container ===== */
+.login-container {
+    position: relative;
+    z-index: 2;
+    width: 400px;
+    max-width: 90%;
+}
+
+/* ===== Glass Card ===== */
+.login-form {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s;
+}
+
+.login-form:hover {
+    box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+}
+
+/* ===== Titles ===== */
+.login-title {
+    text-align: center;
+    font-size: 2rem;
+    color: #2a4375;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.login-subtitle {
+    text-align: center;
+    font-size: 1rem;
+    color: #f0f6ff;
+    margin-bottom: 2rem;
+}
+
+/* ===== Inputs & Select ===== */
+label { color: #2a4375; margin-top: 1rem; font-weight: 500; }
+
+input[type="email"],
+input[type="password"],
+select {
+    margin-top: 0.3rem;
+    padding: 0.7rem 1rem;
+    border-radius: 50px;
+    border: none;
+    background: rgba(148, 187, 233, 0.25);
+    color: #2a4375;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s, box-shadow 0.3s ease;
+}
+
+input:focus,
+select:focus {
+    background: rgba(148, 187, 233, 0.4);
+    box-shadow: 0 0 12px rgba(148, 187, 233, 0.9);
+}
+
+select option { color: #000; }
+
+/* ===== Options & Checkbox ===== */
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+.remember-me input[type="checkbox"] { accent-color: #94BBE9; margin-right: 0.5rem; }
+
+.forgot {
+    color: #2a4375;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.forgot:hover { color: #4c6eb8; }
+
+/* ===== Submit Button ===== */
+.btn-submit {
+    margin-top: 2rem;
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(90deg, #94BBE9, #4c6eb8);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    transition: 0.3s, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* ===== Responsive ===== */
+@media(max-width: 480px){
+    .login-form { padding: 2rem 1.5rem; }
+}
